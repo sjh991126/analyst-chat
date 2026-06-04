@@ -1,0 +1,5 @@
+# 런타임 데이터 (서버가 생성, 커밋 금지)
+chat_data.json
+chat_data.json.tmp
+*.pyc
+__pycache__/
