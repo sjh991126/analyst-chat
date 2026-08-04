@@ -1,0 +1,3986 @@
+{
+ "meta": {
+  "name": "Hong Kong bundled shade dataset",
+  "version": 1,
+  "accuracy": "curated",
+  "note": "Landmark towers carry surveyed-grade heights and hand-placed footprints; 'block' entries are generalised street blocks at typical district heights, not individual buildings. Good enough to answer 'which side of the street', not a substitute for a LiDAR surface model. Replace or augment via /api/import (see README).",
+  "authoritative_sources": [
+   "Lands Department 3D building models / CSDI portal (data.gov.hk)",
+   "OpenStreetMap building:levels + height (ODbL)",
+   "HKO open data API for UV index and warnings"
+  ],
+  "shape_types": {
+   "rect": "center lat/lon + width/depth in metres + rotation = compass bearing of the width axis",
+   "poly": "explicit [[lat, lon], ...] ring",
+   "corridor": "polyline [[lat, lon], ...] + width in metres"
+  }
+ },
+ "peaks": [
+  {
+   "id": "victoria_peak",
+   "name": "Victoria Peak 太平山",
+   "lat": 22.2759,
+   "lon": 114.1455,
+   "elevation": 552,
+   "radius": 750
+  },
+  {
+   "id": "mount_davis",
+   "name": "Mount Davis 摩星嶺",
+   "lat": 22.2794,
+   "lon": 114.1259,
+   "elevation": 269,
+   "radius": 500
+  },
+  {
+   "id": "mount_cameron",
+   "name": "Mount Cameron 金馬倫山",
+   "lat": 22.265,
+   "lon": 114.175,
+   "elevation": 439,
+   "radius": 600
+  },
+  {
+   "id": "mount_nicholson",
+   "name": "Mount Nicholson 尼古拉山",
+   "lat": 22.262,
+   "lon": 114.183,
+   "elevation": 430,
+   "radius": 550
+  },
+  {
+   "id": "jardines_lookout",
+   "name": "Jardine's Lookout 渣甸山",
+   "lat": 22.266,
+   "lon": 114.193,
+   "elevation": 433,
+   "radius": 500
+  },
+  {
+   "id": "braemar_hill",
+   "name": "Braemar Hill 寶馬山",
+   "lat": 22.283,
+   "lon": 114.201,
+   "elevation": 200,
+   "radius": 400
+  },
+  {
+   "id": "lion_rock",
+   "name": "Lion Rock 獅子山",
+   "lat": 22.3527,
+   "lon": 114.1866,
+   "elevation": 495,
+   "radius": 650
+  },
+  {
+   "id": "beacon_hill",
+   "name": "Beacon Hill 筆架山",
+   "lat": 22.3494,
+   "lon": 114.1662,
+   "elevation": 457,
+   "radius": 600
+  },
+  {
+   "id": "kowloon_peak",
+   "name": "Kowloon Peak 飛鵝山",
+   "lat": 22.3419,
+   "lon": 114.2233,
+   "elevation": 602,
+   "radius": 700
+  }
+ ],
+ "districts": [
+  {
+   "id": "central",
+   "name": "Central",
+   "name_zh": "中環",
+   "lat": 22.283,
+   "lon": 114.1585,
+   "span": 900,
+   "blurb": "Deepest canyons in the territory and the densest covered-walkway net. Losing the sun behind Victoria Peak in the late afternoon is a terrain effect, not a building one."
+  },
+  {
+   "id": "sheung_wan",
+   "name": "Sheung Wan",
+   "name_zh": "上環",
+   "lat": 22.2868,
+   "lon": 114.1505,
+   "span": 700,
+   "blurb": "Older verandah-type shophouses give real colonnade cover on Bonham Strand and Wing Lok Street — rare elsewhere in Hong Kong."
+  },
+  {
+   "id": "admiralty",
+   "name": "Admiralty",
+   "name_zh": "金鐘",
+   "lat": 22.279,
+   "lon": 114.165,
+   "span": 700,
+   "blurb": "The hinge of the walkway network: Pacific Place, the MTR concourse and the Gloucester Road bridges meet here."
+  },
+  {
+   "id": "wan_chai",
+   "name": "Wan Chai",
+   "name_zh": "灣仔",
+   "lat": 22.279,
+   "lon": 114.173,
+   "span": 900,
+   "blurb": "Two parallel systems — the elevated Gloucester Road bridges north, the shophouse grid south. The bridges are covered, the grid is not."
+  },
+  {
+   "id": "causeway_bay",
+   "name": "Causeway Bay",
+   "name_zh": "銅鑼灣",
+   "lat": 22.28,
+   "lon": 114.183,
+   "span": 800,
+   "blurb": "Mall-to-mall hopping works well here; Victoria Park is the only large canopy on north Hong Kong Island."
+  },
+  {
+   "id": "tsim_sha_tsui",
+   "name": "Tsim Sha Tsui",
+   "name_zh": "尖沙咀",
+   "lat": 22.2965,
+   "lon": 114.172,
+   "span": 900,
+   "blurb": "The MTR subway grid under Nathan Road is the shade backbone. The waterfront promenade is the most exposed walk in Kowloon."
+  },
+  {
+   "id": "mong_kok",
+   "name": "Mong Kok",
+   "name_zh": "旺角",
+   "lat": 22.319,
+   "lon": 114.1695,
+   "span": 700,
+   "blurb": "Narrow streets, continuous shopfront awnings and low sky view factor — shaded by accident rather than design."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "two_ifc",
+   "name": "Two IFC 國際金融中心二期",
+   "district": "central",
+   "height": 412,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28545,
+    "lon": 114.15882,
+    "width": 56,
+    "depth": 56,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "one_ifc",
+   "name": "One IFC 國際金融中心一期",
+   "district": "central",
+   "height": 210,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2847,
+    "lon": 114.1584,
+    "width": 46,
+    "depth": 46,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "ifc_podium",
+   "name": "IFC Mall podium",
+   "district": "central",
+   "height": 32,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28498,
+    "lon": 114.15822,
+    "width": 190,
+    "depth": 130,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "exchange_sq_1",
+   "name": "Exchange Square One 交易廣場一座",
+   "district": "central",
+   "height": 188,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28455,
+    "lon": 114.15735,
+    "width": 42,
+    "depth": 42,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "exchange_sq_2",
+   "name": "Exchange Square Two 交易廣場二座",
+   "district": "central",
+   "height": 188,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28425,
+    "lon": 114.1569,
+    "width": 42,
+    "depth": 42,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "jardine_house",
+   "name": "Jardine House 怡和大廈",
+   "district": "central",
+   "height": 178,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2846,
+    "lon": 114.1594,
+    "width": 52,
+    "depth": 52,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "the_center",
+   "name": "The Center 中環中心",
+   "district": "central",
+   "height": 346,
+   "base": 10,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2848,
+    "lon": 114.1541,
+    "width": 50,
+    "depth": 50,
+    "rotation": 30
+   }
+  },
+  {
+   "id": "worldwide_house",
+   "name": "World-Wide House 環球大廈",
+   "district": "central",
+   "height": 100,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28311,
+    "lon": 114.15617,
+    "width": 58,
+    "depth": 50,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "landmark",
+   "name": "The Landmark 置地廣場",
+   "district": "central",
+   "height": 150,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28115,
+    "lon": 114.1579,
+    "width": 90,
+    "depth": 75,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "alexandra_house",
+   "name": "Alexandra House 歷山大廈",
+   "district": "central",
+   "height": 120,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28206,
+    "lon": 114.15891,
+    "width": 55,
+    "depth": 48,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "chater_house",
+   "name": "Chater House 遮打大廈",
+   "district": "central",
+   "height": 130,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2808,
+    "lon": 114.159,
+    "width": 55,
+    "depth": 48,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "princes_building",
+   "name": "Prince's Building 太子大廈",
+   "district": "central",
+   "height": 90,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28171,
+    "lon": 114.15994,
+    "width": 62,
+    "depth": 55,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "mandarin_oriental",
+   "name": "Mandarin Oriental 文華東方",
+   "district": "central",
+   "height": 80,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28185,
+    "lon": 114.16041,
+    "width": 55,
+    "depth": 40,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "hsbc_main",
+   "name": "HSBC Main Building 匯豐總行",
+   "district": "central",
+   "height": 179,
+   "base": 12,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2802,
+    "lon": 114.1596,
+    "width": 55,
+    "depth": 70,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "standard_chartered",
+   "name": "Standard Chartered Bank Building 渣打銀行大廈",
+   "district": "central",
+   "height": 191,
+   "base": 10,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2807,
+    "lon": 114.15845,
+    "width": 38,
+    "depth": 38,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "boc_tower",
+   "name": "Bank of China Tower 中銀大廈",
+   "district": "central",
+   "height": 315,
+   "base": 22,
+   "shape": {
+    "type": "rect",
+    "lat": 22.279,
+    "lon": 114.1615,
+    "width": 52,
+    "depth": 52,
+    "rotation": 45
+   }
+  },
+  {
+   "id": "cheung_kong",
+   "name": "Cheung Kong Center 長江集團中心",
+   "district": "central",
+   "height": 283,
+   "base": 18,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28082,
+    "lon": 114.16099,
+    "width": 50,
+    "depth": 50,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "citibank_plaza",
+   "name": "Champion Tower (Citibank Plaza) 花旗銀行廣場",
+   "district": "central",
+   "height": 220,
+   "base": 22,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2801,
+    "lon": 114.1625,
+    "width": 45,
+    "depth": 45,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "central_market",
+   "name": "Central Market 中環街市",
+   "district": "central",
+   "height": 25,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28398,
+    "lon": 114.15437,
+    "width": 70,
+    "depth": 55,
+    "rotation": 30
+   }
+  },
+  {
+   "id": "gpo",
+   "name": "General Post Office 郵政總局",
+   "district": "central",
+   "height": 40,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2839,
+    "lon": 114.1584,
+    "width": 70,
+    "depth": 50,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "shun_tak",
+   "name": "Shun Tak Centre 信德中心",
+   "district": "sheung_wan",
+   "height": 150,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2888,
+    "lon": 114.1515,
+    "width": 120,
+    "depth": 55,
+    "rotation": 55
+   }
+  },
+  {
+   "id": "infinitus_plaza",
+   "name": "Infinitus Plaza 無限極廣場",
+   "district": "sheung_wan",
+   "height": 130,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2865,
+    "lon": 114.1508,
+    "width": 60,
+    "depth": 50,
+    "rotation": 40
+   }
+  },
+  {
+   "id": "grand_millennium",
+   "name": "Grand Millennium Plaza 新紀元廣場",
+   "district": "sheung_wan",
+   "height": 160,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28627,
+    "lon": 114.15063,
+    "width": 55,
+    "depth": 45,
+    "rotation": 40
+   }
+  },
+  {
+   "id": "western_market",
+   "name": "Western Market 西港城",
+   "district": "sheung_wan",
+   "height": 22,
+   "base": 4,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2877,
+    "lon": 114.1502,
+    "width": 45,
+    "depth": 35,
+    "rotation": 45
+   }
+  },
+  {
+   "id": "lippo_1",
+   "name": "Lippo Centre Tower 1 力寶中心一座",
+   "district": "admiralty",
+   "height": 186,
+   "base": 12,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27947,
+    "lon": 114.16478,
+    "width": 42,
+    "depth": 42,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "lippo_2",
+   "name": "Lippo Centre Tower 2 力寶中心二座",
+   "district": "admiralty",
+   "height": 172,
+   "base": 12,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27873,
+    "lon": 114.16513,
+    "width": 40,
+    "depth": 40,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "united_centre",
+   "name": "United Centre 統一中心",
+   "district": "admiralty",
+   "height": 150,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27964,
+    "lon": 114.16469,
+    "width": 70,
+    "depth": 45,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "admiralty_centre",
+   "name": "Admiralty Centre 海富中心",
+   "district": "admiralty",
+   "height": 150,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2794,
+    "lon": 114.16585,
+    "width": 75,
+    "depth": 45,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "pacific_place_1",
+   "name": "One Pacific Place 太古廣場一座",
+   "district": "admiralty",
+   "height": 145,
+   "base": 20,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27745,
+    "lon": 114.1654,
+    "width": 60,
+    "depth": 40,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "pacific_place_2",
+   "name": "Two Pacific Place 太古廣場二座",
+   "district": "admiralty",
+   "height": 160,
+   "base": 20,
+   "shape": {
+    "type": "rect",
+    "lat": 22.277,
+    "lon": 114.166,
+    "width": 55,
+    "depth": 40,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "pacific_place_podium",
+   "name": "Pacific Place mall podium",
+   "district": "admiralty",
+   "height": 34,
+   "base": 14,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2773,
+    "lon": 114.1656,
+    "width": 180,
+    "depth": 110,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "cgo_tamar",
+   "name": "Central Government Complex 政府總部",
+   "district": "admiralty",
+   "height": 130,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28105,
+    "lon": 114.16545,
+    "width": 130,
+    "depth": 45,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "central_plaza",
+   "name": "Central Plaza 中環廣場",
+   "district": "wan_chai",
+   "height": 374,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2801,
+    "lon": 114.1738,
+    "width": 48,
+    "depth": 48,
+    "rotation": 30
+   }
+  },
+  {
+   "id": "hkcec",
+   "name": "HK Convention & Exhibition Centre 會展",
+   "district": "wan_chai",
+   "height": 60,
+   "base": 4,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2832,
+    "lon": 114.1733,
+    "width": 230,
+    "depth": 120,
+    "rotation": 60
+   }
+  },
+  {
+   "id": "hopewell_centre",
+   "name": "Hopewell Centre 合和中心",
+   "district": "wan_chai",
+   "height": 216,
+   "base": 25,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2745,
+    "lon": 114.1719,
+    "width": 50,
+    "depth": 50,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "immigration_tower",
+   "name": "Immigration Tower 入境事務大樓",
+   "district": "wan_chai",
+   "height": 130,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28,
+    "lon": 114.1725,
+    "width": 45,
+    "depth": 40,
+    "rotation": 30
+   }
+  },
+  {
+   "id": "revenue_tower",
+   "name": "Revenue Tower 稅務大樓",
+   "district": "wan_chai",
+   "height": 130,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2796,
+    "lon": 114.17325,
+    "width": 45,
+    "depth": 40,
+    "rotation": 30
+   }
+  },
+  {
+   "id": "wu_chung_house",
+   "name": "Wu Chung House 胡忠大廈",
+   "district": "wan_chai",
+   "height": 145,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27735,
+    "lon": 114.17273,
+    "width": 45,
+    "depth": 40,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "times_square",
+   "name": "Times Square 時代廣場",
+   "district": "causeway_bay",
+   "height": 178,
+   "base": 10,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2783,
+    "lon": 114.1822,
+    "width": 75,
+    "depth": 60,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "hysan_place",
+   "name": "Hysan Place 希慎廣場",
+   "district": "causeway_bay",
+   "height": 191,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27967,
+    "lon": 114.18359,
+    "width": 50,
+    "depth": 45,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "lee_garden_one",
+   "name": "Lee Garden One 利園一期",
+   "district": "causeway_bay",
+   "height": 190,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.27926,
+    "lon": 114.18447,
+    "width": 48,
+    "depth": 42,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "sogo_cwb",
+   "name": "SOGO Causeway Bay 崇光百貨",
+   "district": "causeway_bay",
+   "height": 60,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28014,
+    "lon": 114.18285,
+    "width": 65,
+    "depth": 50,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "world_trade_centre",
+   "name": "World Trade Centre 世貿中心",
+   "district": "causeway_bay",
+   "height": 145,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2817,
+    "lon": 114.1832,
+    "width": 50,
+    "depth": 45,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "icc",
+   "name": "International Commerce Centre 環球貿易廣場",
+   "district": "tsim_sha_tsui",
+   "height": 484,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.3033,
+    "lon": 114.1601,
+    "width": 62,
+    "depth": 62,
+    "rotation": 30
+   }
+  },
+  {
+   "id": "peninsula",
+   "name": "The Peninsula 半島酒店",
+   "district": "tsim_sha_tsui",
+   "height": 130,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2951,
+    "lon": 114.172,
+    "width": 80,
+    "depth": 55,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "k11_musea",
+   "name": "K11 Musea",
+   "district": "tsim_sha_tsui",
+   "height": 60,
+   "base": 4,
+   "shape": {
+    "type": "rect",
+    "lat": 22.294,
+    "lon": 114.1739,
+    "width": 120,
+    "depth": 64,
+    "rotation": 75
+   }
+  },
+  {
+   "id": "k11_atelier",
+   "name": "K11 Atelier (Victoria Dockside)",
+   "district": "tsim_sha_tsui",
+   "height": 260,
+   "base": 4,
+   "shape": {
+    "type": "rect",
+    "lat": 22.29455,
+    "lon": 114.1743,
+    "width": 55,
+    "depth": 45,
+    "rotation": 75
+   }
+  },
+  {
+   "id": "the_masterpiece",
+   "name": "The Masterpiece 名鑄",
+   "district": "tsim_sha_tsui",
+   "height": 261,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2976,
+    "lon": 114.1742,
+    "width": 45,
+    "depth": 45,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "isquare",
+   "name": "iSQUARE 國際廣場",
+   "district": "tsim_sha_tsui",
+   "height": 130,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.29708,
+    "lon": 114.17221,
+    "width": 45,
+    "depth": 40,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "the_one",
+   "name": "The ONE",
+   "district": "tsim_sha_tsui",
+   "height": 130,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2984,
+    "lon": 114.1725,
+    "width": 42,
+    "depth": 38,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "mira_place",
+   "name": "Mira Place 美麗華廣場",
+   "district": "tsim_sha_tsui",
+   "height": 110,
+   "base": 5,
+   "shape": {
+    "type": "rect",
+    "lat": 22.3,
+    "lon": 114.1719,
+    "width": 55,
+    "depth": 45,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "harbour_city_podium",
+   "name": "Harbour City podium 海港城",
+   "district": "tsim_sha_tsui",
+   "height": 38,
+   "base": 4,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2962,
+    "lon": 114.1688,
+    "width": 420,
+    "depth": 105,
+    "rotation": 5
+   }
+  },
+  {
+   "id": "gateway_towers",
+   "name": "Gateway Towers 港威大廈",
+   "district": "tsim_sha_tsui",
+   "height": 120,
+   "base": 20,
+   "shape": {
+    "type": "rect",
+    "lat": 22.298,
+    "lon": 114.1686,
+    "width": 120,
+    "depth": 60,
+    "rotation": 5
+   }
+  },
+  {
+   "id": "1881_heritage",
+   "name": "1881 Heritage",
+   "district": "tsim_sha_tsui",
+   "height": 25,
+   "base": 8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.29472,
+    "lon": 114.17104,
+    "width": 70,
+    "depth": 55,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "langham_place",
+   "name": "Langham Place 朗豪坊",
+   "district": "mong_kok",
+   "height": 255,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.31822,
+    "lon": 114.16827,
+    "width": 50,
+    "depth": 45,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "langham_mall",
+   "name": "Langham Place mall podium",
+   "district": "mong_kok",
+   "height": 55,
+   "base": 6,
+   "shape": {
+    "type": "rect",
+    "lat": 22.3179,
+    "lon": 114.16805,
+    "width": 85,
+    "depth": 70,
+    "rotation": 15
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "blk_dvr_n",
+   "name": "Des Voeux Road Central north side",
+   "district": "central",
+   "height": 75,
+   "base": 5,
+   "note": "generalised block; east Central is modelled building-by-building instead",
+   "shape": {
+    "type": "corridor",
+    "along": "des_voeux_rd_c",
+    "offset": 34,
+    "width": 40,
+    "cap": 0,
+    "vertices": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "id": "blk_dvr_s",
+   "name": "Des Voeux Road Central south side",
+   "district": "central",
+   "height": 90,
+   "base": 6,
+   "note": "generalised block; east Central is modelled building-by-building instead",
+   "shape": {
+    "type": "corridor",
+    "along": "des_voeux_rd_c",
+    "offset": -34,
+    "width": 42,
+    "cap": 0,
+    "vertices": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "id": "blk_qrc_s",
+   "name": "Queen's Road Central south side",
+   "district": "central",
+   "height": 95,
+   "base": 12,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "queens_rd_c",
+    "offset": -32,
+    "width": 40,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_wellington",
+   "name": "Wellington Street block",
+   "district": "central",
+   "height": 60,
+   "base": 18,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "wellington_st",
+    "offset": -20,
+    "width": 26,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_hollywood",
+   "name": "Hollywood Road block",
+   "district": "central",
+   "height": 50,
+   "base": 30,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "hollywood_rd",
+    "offset": -18,
+    "width": 26,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_bonham_n",
+   "name": "Bonham Strand north side",
+   "district": "sheung_wan",
+   "height": 55,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "p_sheung_wan_arcade",
+    "offset": 24,
+    "width": 32,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_bonham_s",
+   "name": "Bonham Strand south side",
+   "district": "sheung_wan",
+   "height": 55,
+   "base": 6,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "p_sheung_wan_arcade",
+    "offset": -24,
+    "width": 32,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_queens_west",
+   "name": "Hollywood Road north side",
+   "district": "sheung_wan",
+   "height": 65,
+   "base": 8,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "hollywood_rd",
+    "offset": 22,
+    "width": 26,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_hennessy_n",
+   "name": "Hennessy Road north side",
+   "district": "wan_chai",
+   "height": 85,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "hennessy_rd",
+    "offset": 28,
+    "width": 40,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_hennessy_s",
+   "name": "Hennessy Road south side",
+   "district": "wan_chai",
+   "height": 80,
+   "base": 6,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "hennessy_rd",
+    "offset": -28,
+    "width": 38,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_johnston",
+   "name": "Johnston Road block",
+   "district": "wan_chai",
+   "height": 60,
+   "base": 6,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "johnston_rd",
+    "offset": -20,
+    "width": 28,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_gloucester_n",
+   "name": "Gloucester Road north side",
+   "district": "wan_chai",
+   "height": 110,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "gloucester_rd",
+    "offset": 26,
+    "width": 38,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_yee_wo",
+   "name": "Yee Wo Street block",
+   "district": "causeway_bay",
+   "height": 85,
+   "base": 6,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "yee_wo_st",
+    "offset": 26,
+    "width": 36,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_russell",
+   "name": "Russell Street / Matheson Street block",
+   "district": "causeway_bay",
+   "height": 70,
+   "base": 8,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "percival_st",
+    "offset": -20,
+    "width": 28,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_nathan_w",
+   "name": "Nathan Road west side (TST)",
+   "district": "tsim_sha_tsui",
+   "height": 75,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "nathan_rd_tst",
+    "offset": 26,
+    "width": 38,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_nathan_e",
+   "name": "Nathan Road east side (TST)",
+   "district": "tsim_sha_tsui",
+   "height": 70,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "nathan_rd_tst",
+    "offset": -26,
+    "width": 38,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_canton_rd",
+   "name": "Canton Road east side",
+   "district": "tsim_sha_tsui",
+   "height": 80,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "canton_rd",
+    "offset": -24,
+    "width": 34,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_nathan_mk_w",
+   "name": "Nathan Road west side (Mong Kok)",
+   "district": "mong_kok",
+   "height": 70,
+   "base": 5,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "nathan_rd_mk",
+    "offset": 24,
+    "width": 34,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_sai_yeung_choi",
+   "name": "Sai Yeung Choi Street South block",
+   "district": "mong_kok",
+   "height": 65,
+   "base": 6,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "sai_yeung_choi_st",
+    "offset": 16,
+    "width": 24,
+    "cap": 0
+   }
+  },
+  {
+   "id": "blk_argyle",
+   "name": "Argyle Street block",
+   "district": "mong_kok",
+   "height": 68,
+   "base": 6,
+   "note": "generalised block",
+   "shape": {
+    "type": "corridor",
+    "along": "argyle_st",
+    "offset": 20,
+    "width": 28,
+    "cap": 0
+   }
+  }
+ ],
+ "canopy": [
+  {
+   "id": "hk_park",
+   "name": "Hong Kong Park 香港公園",
+   "district": "admiralty",
+   "height": 16,
+   "base": 28,
+   "opacity": 0.82,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2776,
+    "lon": 114.1621,
+    "width": 260,
+    "depth": 220,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "chater_garden",
+   "name": "Chater Garden 遮打花園",
+   "district": "central",
+   "height": 14,
+   "base": 8,
+   "opacity": 0.7,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2802,
+    "lon": 114.1606,
+    "width": 110,
+    "depth": 80,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "statue_square",
+   "name": "Statue Square 皇后像廣場",
+   "district": "central",
+   "height": 12,
+   "base": 5,
+   "opacity": 0.45,
+   "shape": {
+    "type": "rect",
+    "lat": 22.28245,
+    "lon": 114.16015,
+    "width": 95,
+    "depth": 58,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "victoria_park",
+   "name": "Victoria Park 維多利亞公園",
+   "district": "causeway_bay",
+   "height": 18,
+   "base": 5,
+   "opacity": 0.78,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2823,
+    "lon": 114.1886,
+    "width": 420,
+    "depth": 300,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "kowloon_park",
+   "name": "Kowloon Park 九龍公園",
+   "district": "tsim_sha_tsui",
+   "height": 18,
+   "base": 12,
+   "opacity": 0.8,
+   "shape": {
+    "type": "rect",
+    "lat": 22.3003,
+    "lon": 114.1699,
+    "width": 300,
+    "depth": 380,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "signal_hill",
+   "name": "Signal Hill Garden 訊號山花園",
+   "district": "tsim_sha_tsui",
+   "height": 15,
+   "base": 20,
+   "opacity": 0.75,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2957,
+    "lon": 114.1752,
+    "width": 110,
+    "depth": 90,
+    "rotation": 0
+   }
+  },
+  {
+   "id": "blake_garden",
+   "name": "Blake Garden 卜公花園",
+   "district": "sheung_wan",
+   "height": 16,
+   "base": 25,
+   "opacity": 0.76,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2859,
+    "lon": 114.1475,
+    "width": 110,
+    "depth": 85,
+    "rotation": 40
+   }
+  },
+  {
+   "id": "southorn_playground",
+   "name": "Southorn Playground 修頓球場",
+   "district": "wan_chai",
+   "height": 14,
+   "base": 6,
+   "opacity": 0.35,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2774,
+    "lon": 114.1724,
+    "width": 120,
+    "depth": 80,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "tamar_park",
+   "name": "Tamar Park 添馬公園",
+   "district": "admiralty",
+   "height": 10,
+   "base": 4,
+   "opacity": 0.3,
+   "shape": {
+    "type": "rect",
+    "lat": 22.2821,
+    "lon": 114.166,
+    "width": 210,
+    "depth": 110,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "mk_flower_market",
+   "name": "Flower Market Road trees 花墟道",
+   "district": "mong_kok",
+   "height": 14,
+   "base": 8,
+   "opacity": 0.68,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.3253,
+      114.1702
+     ],
+     [
+      22.3256,
+      114.1724
+     ]
+    ],
+    "width": 24
+   }
+  },
+  {
+   "id": "nathan_trees_tst",
+   "name": "Nathan Road roadside trees",
+   "district": "tsim_sha_tsui",
+   "height": 12,
+   "base": 5,
+   "opacity": 0.42,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2953,
+      114.1723
+     ],
+     [
+      22.298,
+      114.1726
+     ],
+     [
+      22.301,
+      114.173
+     ]
+    ],
+    "width": 12
+   }
+  },
+  {
+   "id": "garden_road_trees",
+   "name": "Garden Road trees 花園道",
+   "district": "central",
+   "height": 15,
+   "base": 40,
+   "opacity": 0.7,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2792,
+      114.16
+     ],
+     [
+      22.2778,
+      114.1587
+     ],
+     [
+      22.2765,
+      114.1579
+     ]
+    ],
+    "width": 20
+   }
+  }
+ ],
+ "covers": [
+  {
+   "id": "cew_main",
+   "name": "Central Elevated Walkway (core spine)",
+   "kind": "footbridge",
+   "district": "central",
+   "indoor": false,
+   "aircon": false,
+   "note": "Roofed spine linking 25+ buildings from the piers through IFC, Exchange Square, Jardine House and the GPO to the Landmark cluster. Government-built crossings are roofed but open-sided; the Hongkong Land segments inside The Landmark, Alexandra House, Chater House and Prince's Building are enclosed and cooled.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2872,
+      114.1597
+     ],
+     [
+      22.2862,
+      114.1592
+     ],
+     [
+      22.2852,
+      114.1587
+     ],
+     [
+      22.2846,
+      114.1582
+     ],
+     [
+      22.2839,
+      114.1579
+     ],
+     [
+      22.283,
+      114.158
+     ],
+     [
+      22.2821,
+      114.1582
+     ],
+     [
+      22.2814,
+      114.158
+     ]
+    ],
+    "width": 7
+   }
+  },
+  {
+   "id": "cew_west",
+   "name": "Central Walkway — IFC to Sheung Wan",
+   "kind": "footbridge",
+   "district": "central",
+   "indoor": false,
+   "aircon": false,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2852,
+      114.1587
+     ],
+     [
+      22.2856,
+      114.157
+     ],
+     [
+      22.2862,
+      114.1552
+     ],
+     [
+      22.287,
+      114.1533
+     ],
+     [
+      22.2879,
+      114.152
+     ]
+    ],
+    "width": 6
+   }
+  },
+  {
+   "id": "cew_east",
+   "name": "Central Walkway — Chater to Admiralty",
+   "kind": "footbridge",
+   "district": "central",
+   "indoor": false,
+   "aircon": false,
+   "note": "Runs behind Chater Garden past Cheung Kong Center and Citibank Plaza into the Admiralty deck.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2814,
+      114.1599
+     ],
+     [
+      22.2809,
+      114.1611
+     ],
+     [
+      22.2804,
+      114.1626
+     ],
+     [
+      22.2799,
+      114.1639
+     ],
+     [
+      22.2795,
+      114.1646
+     ]
+    ],
+    "width": 6
+   }
+  },
+  {
+   "id": "admiralty_deck",
+   "name": "Admiralty walkway deck",
+   "kind": "footbridge",
+   "district": "admiralty",
+   "indoor": false,
+   "aircon": false,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2795,
+      114.1646
+     ],
+     [
+      22.2793,
+      114.1653
+     ],
+     [
+      22.2792,
+      114.1659
+     ],
+     [
+      22.2788,
+      114.1662
+     ]
+    ],
+    "width": 8
+   }
+  },
+  {
+   "id": "pp_link",
+   "name": "Admiralty → Pacific Place link",
+   "kind": "mall",
+   "district": "admiralty",
+   "indoor": true,
+   "aircon": true,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2792,
+      114.1659
+     ],
+     [
+      22.2786,
+      114.1658
+     ],
+     [
+      22.278,
+      114.16565
+     ],
+     [
+      22.2774,
+      114.16555
+     ]
+    ],
+    "width": 12
+   }
+  },
+  {
+   "id": "pacific_place_mall",
+   "name": "Pacific Place mall 太古廣場",
+   "kind": "mall",
+   "district": "admiralty",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    22
+   ],
+   "shape": {
+    "type": "rect",
+    "lat": 22.2773,
+    "lon": 114.1656,
+    "width": 175,
+    "depth": 105,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "ifc_mall",
+   "name": "IFC Mall 國金中心商場",
+   "kind": "mall",
+   "district": "central",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    22
+   ],
+   "shape": {
+    "type": "rect",
+    "lat": 22.2852,
+    "lon": 114.1583,
+    "width": 185,
+    "depth": 125,
+    "rotation": 20
+   }
+  },
+  {
+   "id": "landmark_atrium",
+   "name": "The Landmark atrium",
+   "kind": "mall",
+   "district": "central",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    22
+   ],
+   "shape": {
+    "type": "rect",
+    "lat": 22.28115,
+    "lon": 114.1579,
+    "width": 85,
+    "depth": 70,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "hsbc_ground",
+   "name": "HSBC ground-floor plaza 匯豐大廈地下廣場",
+   "kind": "arcade",
+   "district": "central",
+   "indoor": false,
+   "aircon": false,
+   "note": "The building is lifted on masts, so the whole ground plane is a public covered through-route between Des Voeux Road and Queen's Road.",
+   "shape": {
+    "type": "rect",
+    "lat": 22.2802,
+    "lon": 114.1596,
+    "width": 52,
+    "depth": 66,
+    "rotation": 25
+   }
+  },
+  {
+   "id": "mid_levels_escalator",
+   "name": "Central–Mid-Levels Escalator 中環至半山自動扶梯",
+   "kind": "escalator",
+   "district": "central",
+   "indoor": false,
+   "aircon": false,
+   "note": "800 m and 135 m of rise, opened 1993 — the world's longest outdoor covered escalator. Roofed but open-sided and NOT air-conditioned. Direction reverses: downhill 06:00–10:00, uphill 10:20–24:00, so for four morning hours there is no sheltered ride uphill. The covered walkway beside it stays walkable in both directions all day.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2843,
+      114.1543
+     ],
+     [
+      22.2839,
+      114.1537
+     ],
+     [
+      22.2834,
+      114.1531
+     ],
+     [
+      22.2829,
+      114.1524
+     ],
+     [
+      22.2825,
+      114.1516
+     ],
+     [
+      22.2821,
+      114.1508
+     ]
+    ],
+    "width": 5
+   },
+   "direction_schedule": {
+    "downhill": [
+     6,
+     10
+    ],
+    "uphill": [
+     10.33,
+     24
+    ]
+   }
+  },
+  {
+   "id": "central_subway_mtr",
+   "name": "Central MTR subway network",
+   "kind": "subway",
+   "district": "central",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    5,
+    25
+   ],
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2818,
+      114.1581
+     ],
+     [
+      22.2819,
+      114.159
+     ],
+     [
+      22.2819,
+      114.1599
+     ],
+     [
+      22.2818,
+      114.1608
+     ]
+    ],
+    "width": 10
+   }
+  },
+  {
+   "id": "sheung_wan_arcade",
+   "name": "Bonham Strand verandah arcades",
+   "kind": "arcade",
+   "district": "sheung_wan",
+   "indoor": false,
+   "aircon": false,
+   "note": "Pre-war verandah-type shophouses: the upper floors overhang the pavement on columns. Genuinely continuous cover, and increasingly rare.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2868,
+      114.1494
+     ],
+     [
+      22.2862,
+      114.151
+     ],
+     [
+      22.2857,
+      114.1523
+     ]
+    ],
+    "width": 4
+   }
+  },
+  {
+   "id": "wanchai_gloucester_bridge",
+   "name": "Wan Chai Gloucester Road footbridge system",
+   "kind": "footbridge",
+   "district": "wan_chai",
+   "indoor": false,
+   "aircon": false,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2807,
+      114.1715
+     ],
+     [
+      22.2809,
+      114.1728
+     ],
+     [
+      22.281,
+      114.174
+     ],
+     [
+      22.2814,
+      114.1752
+     ],
+     [
+      22.282,
+      114.1762
+     ]
+    ],
+    "width": 7
+   }
+  },
+  {
+   "id": "wanchai_hennessy_cover",
+   "name": "Wan Chai shopfront awning run",
+   "kind": "arcade",
+   "district": "wan_chai",
+   "indoor": false,
+   "aircon": false,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2783,
+      114.1711
+     ],
+     [
+      22.2789,
+      114.1733
+     ],
+     [
+      22.2795,
+      114.1756
+     ]
+    ],
+    "width": 3.5
+   }
+  },
+  {
+   "id": "wanchai_mtr_subway",
+   "name": "Wan Chai MTR subway",
+   "kind": "subway",
+   "district": "wan_chai",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    5,
+    25
+   ],
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2794,
+      114.173
+     ],
+     [
+      22.28,
+      114.1731
+     ],
+     [
+      22.2806,
+      114.1732
+     ]
+    ],
+    "width": 9
+   }
+  },
+  {
+   "id": "cwb_times_square",
+   "name": "Times Square mall 時代廣場",
+   "kind": "mall",
+   "district": "causeway_bay",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    22
+   ],
+   "shape": {
+    "type": "rect",
+    "lat": 22.2783,
+    "lon": 114.1822,
+    "width": 72,
+    "depth": 58,
+    "rotation": 15
+   }
+  },
+  {
+   "id": "cwb_mtr_subway",
+   "name": "Causeway Bay MTR subway network",
+   "kind": "subway",
+   "district": "causeway_bay",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    5,
+    25
+   ],
+   "note": "The subway under Hennessy Road links SOGO, Times Square and Hysan Place without surfacing.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2789,
+      114.1822
+     ],
+     [
+      22.2796,
+      114.1828
+     ],
+     [
+      22.2801,
+      114.1831
+     ],
+     [
+      22.2802,
+      114.184
+     ]
+    ],
+    "width": 10
+   }
+  },
+  {
+   "id": "cwb_hysan_link",
+   "name": "Hysan Place ↔ Lee Garden link",
+   "kind": "mall",
+   "district": "causeway_bay",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    22
+   ],
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2797,
+      114.1838
+     ],
+     [
+      22.2794,
+      114.1841
+     ],
+     [
+      22.2792,
+      114.18425
+     ]
+    ],
+    "width": 10
+   }
+  },
+  {
+   "id": "tst_subway_grid",
+   "name": "TST MTR subway grid (Nathan Road)",
+   "kind": "subway",
+   "district": "tsim_sha_tsui",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    5,
+    25
+   ],
+   "note": "Runs the length of Nathan Road from Salisbury Road to Austin Road with a dozen exits — the shade backbone of Kowloon.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.295,
+      114.1723
+     ],
+     [
+      22.297,
+      114.17255
+     ],
+     [
+      22.299,
+      114.1728
+     ],
+     [
+      22.301,
+      114.1731
+     ]
+    ],
+    "width": 11
+   }
+  },
+  {
+   "id": "harbour_city_mall",
+   "name": "Harbour City 海港城",
+   "kind": "mall",
+   "district": "tsim_sha_tsui",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    22
+   ],
+   "note": "Roughly 700 m of continuous air-conditioned interior parallel to Canton Road — the longest indoor walk in Kowloon.",
+   "shape": {
+    "type": "rect",
+    "lat": 22.2962,
+    "lon": 114.1688,
+    "width": 410,
+    "depth": 100,
+    "rotation": 5
+   }
+  },
+  {
+   "id": "tst_star_ferry_cover",
+   "name": "Star Ferry concourse covered walk",
+   "kind": "footbridge",
+   "district": "tsim_sha_tsui",
+   "indoor": false,
+   "aircon": false,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2935,
+      114.1688
+     ],
+     [
+      22.2939,
+      114.1698
+     ],
+     [
+      22.2942,
+      114.1708
+     ]
+    ],
+    "width": 6
+   }
+  },
+  {
+   "id": "kowloon_park_covered",
+   "name": "Kowloon Park covered walkway",
+   "kind": "footbridge",
+   "district": "tsim_sha_tsui",
+   "indoor": false,
+   "aircon": false,
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2987,
+      114.1713
+     ],
+     [
+      22.3,
+      114.171
+     ],
+     [
+      22.3015,
+      114.1708
+     ]
+    ],
+    "width": 4
+   }
+  },
+  {
+   "id": "mk_langham_link",
+   "name": "Langham Place ↔ Mong Kok MTR link",
+   "kind": "mall",
+   "district": "mong_kok",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    10,
+    23
+   ],
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.3179,
+      114.16805
+     ],
+     [
+      22.3183,
+      114.1692
+     ],
+     [
+      22.3187,
+      114.1702
+     ]
+    ],
+    "width": 10
+   }
+  },
+  {
+   "id": "mk_awnings",
+   "name": "Mong Kok shopfront awning run",
+   "kind": "arcade",
+   "district": "mong_kok",
+   "indoor": false,
+   "aircon": false,
+   "note": "Not formal infrastructure — continuous shop signage and awnings over a 26 m street. It works, but it is not maintained as cover.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.316,
+      114.16825
+     ],
+     [
+      22.3182,
+      114.16855
+     ],
+     [
+      22.3203,
+      114.16885
+     ]
+    ],
+    "width": 3
+   }
+  },
+  {
+   "id": "pier_temp_passage",
+   "name": "Central Piers temporary passage (post-Feb 2026)",
+   "kind": "mall",
+   "district": "central",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    0,
+    24
+   ],
+   "note": "The 2007 IFC–Central Ferry Pier footbridge was closed and demolished on 19 February 2026 for the Central Yards waterfront scheme. This temporary replacement passage is air-conditioned 24 hours, though the stretch approaching the pier is deliberately semi-open to keep the harbour view.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.2876,
+      114.1599
+     ],
+     [
+      22.287,
+      114.15975
+     ],
+     [
+      22.2864,
+      114.1595
+     ]
+    ],
+    "width": 8
+   }
+  },
+  {
+   "id": "landmark_cluster",
+   "name": "Hongkong Land cluster (Landmark ↔ Alexandra ↔ Chater ↔ Prince's)",
+   "kind": "mall",
+   "district": "central",
+   "indoor": true,
+   "aircon": true,
+   "hours": [
+    7,
+    24
+   ],
+   "note": "Hong Kong's original air-conditioned pedestrian bridge ran Prince's Building to the Mandarin in 1965 — the whole elevated walkway grew out of it. These four buildings are fully enclosed and cooled.",
+   "shape": {
+    "type": "corridor",
+    "points": [
+     [
+      22.28115,
+      114.1579
+     ],
+     [
+      22.2815,
+      114.1587
+     ],
+     [
+      22.2815,
+      114.1596
+     ],
+     [
+      22.2818,
+      114.1603
+     ]
+    ],
+    "width": 14
+   }
+  }
+ ],
+ "paths": [
+  {
+   "id": "connaught_rd_c",
+   "name": "Connaught Road Central",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.288,
+     114.1508
+    ],
+    [
+     22.287,
+     114.1545
+    ],
+    [
+     22.2862,
+     114.1575
+    ],
+    [
+     22.2853,
+     114.1605
+    ]
+   ]
+  },
+  {
+   "id": "des_voeux_rd_c",
+   "name": "Des Voeux Road Central",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2862,
+     114.1498
+    ],
+    [
+     22.2848,
+     114.1533
+    ],
+    [
+     22.2838,
+     114.1562
+    ],
+    [
+     22.2827,
+     114.159
+    ],
+    [
+     22.2819,
+     114.1613
+    ]
+   ]
+  },
+  {
+   "id": "queens_rd_c",
+   "name": "Queen's Road Central",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2856,
+     114.1493
+    ],
+    [
+     22.2842,
+     114.1529
+    ],
+    [
+     22.283,
+     114.1557
+    ],
+    [
+     22.2819,
+     114.1584
+    ],
+    [
+     22.281,
+     114.1608
+    ]
+   ]
+  },
+  {
+   "id": "chater_rd",
+   "name": "Chater Road",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.283,
+     114.1582
+    ],
+    [
+     22.2826,
+     114.1594
+    ],
+    [
+     22.2822,
+     114.1606
+    ]
+   ]
+  },
+  {
+   "id": "pedder_st",
+   "name": "Pedder Street",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.286,
+     114.1572
+    ],
+    [
+     22.2838,
+     114.1562
+    ],
+    [
+     22.283,
+     114.1557
+    ],
+    [
+     22.2823,
+     114.1554
+    ]
+   ]
+  },
+  {
+   "id": "ice_house_st",
+   "name": "Ice House Street",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.283,
+     114.1596
+    ],
+    [
+     22.28245,
+     114.159
+    ],
+    [
+     22.2816,
+     114.1583
+    ]
+   ]
+  },
+  {
+   "id": "garden_rd",
+   "name": "Garden Road",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2815,
+     114.1609
+    ],
+    [
+     22.2795,
+     114.1601
+    ],
+    [
+     22.278,
+     114.1595
+    ]
+   ]
+  },
+  {
+   "id": "hollywood_rd",
+   "name": "Hollywood Road",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2839,
+     114.1493
+    ],
+    [
+     22.283,
+     114.1514
+    ],
+    [
+     22.2821,
+     114.1538
+    ],
+    [
+     22.2816,
+     114.1552
+    ]
+   ]
+  },
+  {
+   "id": "wellington_st",
+   "name": "Wellington Street",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.283,
+     114.1538
+    ],
+    [
+     22.2823,
+     114.1554
+    ],
+    [
+     22.2816,
+     114.1569
+    ]
+   ]
+  },
+  {
+   "id": "queensway",
+   "name": "Queensway",
+   "kind": "street",
+   "district": "admiralty",
+   "points": [
+    [
+     22.2819,
+     114.1613
+    ],
+    [
+     22.2798,
+     114.1633
+    ],
+    [
+     22.279,
+     114.1652
+    ],
+    [
+     22.2785,
+     114.167
+    ]
+   ]
+  },
+  {
+   "id": "cotton_tree_dr",
+   "name": "Cotton Tree Drive",
+   "kind": "street",
+   "district": "admiralty",
+   "points": [
+    [
+     22.2795,
+     114.1601
+    ],
+    [
+     22.2782,
+     114.1618
+    ],
+    [
+     22.2778,
+     114.164
+    ]
+   ]
+  },
+  {
+   "id": "harcourt_rd",
+   "name": "Harcourt Road",
+   "kind": "street",
+   "district": "admiralty",
+   "points": [
+    [
+     22.281,
+     114.1625
+    ],
+    [
+     22.2802,
+     114.1652
+    ],
+    [
+     22.2798,
+     114.168
+    ],
+    [
+     22.2806,
+     114.171
+    ]
+   ]
+  },
+  {
+   "id": "hennessy_rd",
+   "name": "Hennessy Road",
+   "kind": "street",
+   "district": "wan_chai",
+   "points": [
+    [
+     22.2785,
+     114.167
+    ],
+    [
+     22.2783,
+     114.17
+    ],
+    [
+     22.279,
+     114.173
+    ],
+    [
+     22.2798,
+     114.176
+    ],
+    [
+     22.2803,
+     114.179
+    ]
+   ]
+  },
+  {
+   "id": "johnston_rd",
+   "name": "Johnston Road",
+   "kind": "street",
+   "district": "wan_chai",
+   "points": [
+    [
+     22.2772,
+     114.1708
+    ],
+    [
+     22.2778,
+     114.1731
+    ],
+    [
+     22.2785,
+     114.1754
+    ]
+   ]
+  },
+  {
+   "id": "lockhart_rd",
+   "name": "Lockhart Road",
+   "kind": "street",
+   "district": "wan_chai",
+   "points": [
+    [
+     22.2779,
+     114.1712
+    ],
+    [
+     22.2786,
+     114.174
+    ],
+    [
+     22.2793,
+     114.1768
+    ]
+   ]
+  },
+  {
+   "id": "gloucester_rd",
+   "name": "Gloucester Road",
+   "kind": "street",
+   "district": "wan_chai",
+   "points": [
+    [
+     22.2806,
+     114.171
+    ],
+    [
+     22.2811,
+     114.174
+    ],
+    [
+     22.2817,
+     114.177
+    ],
+    [
+     22.2822,
+     114.18
+    ]
+   ]
+  },
+  {
+   "id": "fleming_rd",
+   "name": "Fleming Road",
+   "kind": "street",
+   "district": "wan_chai",
+   "points": [
+    [
+     22.2776,
+     114.1733
+    ],
+    [
+     22.279,
+     114.173
+    ],
+    [
+     22.2806,
+     114.1728
+    ]
+   ]
+  },
+  {
+   "id": "yee_wo_st",
+   "name": "Yee Wo Street",
+   "kind": "street",
+   "district": "causeway_bay",
+   "points": [
+    [
+     22.2803,
+     114.179
+    ],
+    [
+     22.2806,
+     114.182
+    ],
+    [
+     22.2808,
+     114.1848
+    ]
+   ]
+  },
+  {
+   "id": "percival_st",
+   "name": "Percival Street",
+   "kind": "street",
+   "district": "causeway_bay",
+   "points": [
+    [
+     22.2786,
+     114.1827
+    ],
+    [
+     22.2795,
+     114.183
+    ],
+    [
+     22.2807,
+     114.1833
+    ]
+   ]
+  },
+  {
+   "id": "hysan_ave",
+   "name": "Hysan Avenue",
+   "kind": "street",
+   "district": "causeway_bay",
+   "points": [
+    [
+     22.2789,
+     114.1842
+    ],
+    [
+     22.2795,
+     114.184
+    ],
+    [
+     22.2807,
+     114.1838
+    ]
+   ]
+  },
+  {
+   "id": "nathan_rd_tst",
+   "name": "Nathan Road (TST)",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.295,
+     114.1723
+    ],
+    [
+     22.2975,
+     114.1726
+    ],
+    [
+     22.3,
+     114.1729
+    ],
+    [
+     22.3025,
+     114.1732
+    ],
+    [
+     22.306,
+     114.1728
+    ],
+    [
+     22.31,
+     114.1715
+    ],
+    [
+     22.315,
+     114.1697
+    ]
+   ]
+  },
+  {
+   "id": "salisbury_rd",
+   "name": "Salisbury Road",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.2939,
+     114.1696
+    ],
+    [
+     22.2945,
+     114.172
+    ],
+    [
+     22.2948,
+     114.1742
+    ],
+    [
+     22.295,
+     114.176
+    ]
+   ]
+  },
+  {
+   "id": "canton_rd",
+   "name": "Canton Road",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.294,
+     114.1693
+    ],
+    [
+     22.2965,
+     114.1696
+    ],
+    [
+     22.299,
+     114.1699
+    ],
+    [
+     22.3015,
+     114.1702
+    ]
+   ]
+  },
+  {
+   "id": "haiphong_rd",
+   "name": "Haiphong Road",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.298,
+     114.17
+    ],
+    [
+     22.2982,
+     114.1725
+    ]
+   ]
+  },
+  {
+   "id": "peking_rd",
+   "name": "Peking Road",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.2966,
+     114.1699
+    ],
+    [
+     22.2968,
+     114.1723
+    ]
+   ]
+  },
+  {
+   "id": "tst_promenade",
+   "name": "TST Waterfront Promenade",
+   "kind": "promenade",
+   "district": "tsim_sha_tsui",
+   "note": "No cover for its whole length and full reflection off the harbour — the most exposed walk in Kowloon.",
+   "points": [
+    [
+     22.2931,
+     114.1713
+    ],
+    [
+     22.2931,
+     114.174
+    ],
+    [
+     22.2933,
+     114.177
+    ]
+   ]
+  },
+  {
+   "id": "nathan_rd_mk",
+   "name": "Nathan Road (Mong Kok)",
+   "kind": "street",
+   "district": "mong_kok",
+   "points": [
+    [
+     22.315,
+     114.1697
+    ],
+    [
+     22.3178,
+     114.17
+    ],
+    [
+     22.3205,
+     114.1703
+    ]
+   ]
+  },
+  {
+   "id": "argyle_st",
+   "name": "Argyle Street",
+   "kind": "street",
+   "district": "mong_kok",
+   "points": [
+    [
+     22.3186,
+     114.167
+    ],
+    [
+     22.319,
+     114.1696
+    ],
+    [
+     22.3193,
+     114.172
+    ]
+   ]
+  },
+  {
+   "id": "sai_yeung_choi_st",
+   "name": "Sai Yeung Choi Street South",
+   "kind": "street",
+   "district": "mong_kok",
+   "points": [
+    [
+     22.3158,
+     114.1683
+    ],
+    [
+     22.3182,
+     114.1686
+    ],
+    [
+     22.3204,
+     114.1689
+    ]
+   ]
+  },
+  {
+   "id": "p_cew_main",
+   "name": "Central Elevated Walkway",
+   "kind": "footbridge",
+   "district": "central",
+   "level": 1,
+   "cover": "cew_main",
+   "points": [
+    [
+     22.2872,
+     114.1597
+    ],
+    [
+     22.2862,
+     114.1592
+    ],
+    [
+     22.2852,
+     114.1587
+    ],
+    [
+     22.2846,
+     114.1582
+    ],
+    [
+     22.2839,
+     114.1579
+    ],
+    [
+     22.283,
+     114.158
+    ],
+    [
+     22.2821,
+     114.1582
+    ],
+    [
+     22.2814,
+     114.158
+    ]
+   ]
+  },
+  {
+   "id": "p_cew_west",
+   "name": "Central Walkway west arm",
+   "kind": "footbridge",
+   "district": "central",
+   "level": 1,
+   "cover": "cew_west",
+   "points": [
+    [
+     22.2852,
+     114.1587
+    ],
+    [
+     22.2856,
+     114.157
+    ],
+    [
+     22.2862,
+     114.1552
+    ],
+    [
+     22.287,
+     114.1533
+    ],
+    [
+     22.2879,
+     114.152
+    ]
+   ]
+  },
+  {
+   "id": "p_cew_east",
+   "name": "Central Walkway east arm",
+   "kind": "footbridge",
+   "district": "central",
+   "level": 1,
+   "cover": "cew_east",
+   "points": [
+    [
+     22.2814,
+     114.1599
+    ],
+    [
+     22.2809,
+     114.1611
+    ],
+    [
+     22.2804,
+     114.1626
+    ],
+    [
+     22.2799,
+     114.1639
+    ],
+    [
+     22.2795,
+     114.1646
+    ]
+   ]
+  },
+  {
+   "id": "p_landmark_link",
+   "name": "Landmark ↔ walkway link",
+   "kind": "mall",
+   "district": "central",
+   "level": 1,
+   "cover": "landmark_atrium",
+   "points": [
+    [
+     22.2814,
+     114.158
+    ],
+    [
+     22.2812,
+     114.1587
+    ],
+    [
+     22.2814,
+     114.1599
+    ]
+   ]
+  },
+  {
+   "id": "p_admiralty_deck",
+   "name": "Admiralty deck",
+   "kind": "footbridge",
+   "district": "admiralty",
+   "level": 1,
+   "cover": "admiralty_deck",
+   "points": [
+    [
+     22.2795,
+     114.1646
+    ],
+    [
+     22.2793,
+     114.1653
+    ],
+    [
+     22.2792,
+     114.1659
+    ],
+    [
+     22.2788,
+     114.1662
+    ]
+   ]
+  },
+  {
+   "id": "p_pp_link",
+   "name": "Pacific Place link",
+   "kind": "mall",
+   "district": "admiralty",
+   "level": 1,
+   "cover": "pp_link",
+   "points": [
+    [
+     22.2792,
+     114.1659
+    ],
+    [
+     22.2786,
+     114.1658
+    ],
+    [
+     22.278,
+     114.16565
+    ],
+    [
+     22.2774,
+     114.16555
+    ]
+   ]
+  },
+  {
+   "id": "p_mid_levels_escalator",
+   "name": "Central–Mid-Levels Escalator",
+   "kind": "escalator",
+   "district": "central",
+   "level": 1,
+   "cover": "mid_levels_escalator",
+   "points": [
+    [
+     22.2843,
+     114.1543
+    ],
+    [
+     22.2839,
+     114.1537
+    ],
+    [
+     22.2834,
+     114.1531
+    ],
+    [
+     22.2829,
+     114.1524
+    ],
+    [
+     22.2825,
+     114.1516
+    ],
+    [
+     22.2821,
+     114.1508
+    ]
+   ]
+  },
+  {
+   "id": "p_hsbc_ground",
+   "name": "HSBC ground-floor through-route",
+   "kind": "arcade",
+   "district": "central",
+   "cover": "hsbc_ground",
+   "points": [
+    [
+     22.2806,
+     114.1593
+    ],
+    [
+     22.2802,
+     114.1596
+    ],
+    [
+     22.2798,
+     114.1599
+    ]
+   ]
+  },
+  {
+   "id": "p_central_subway",
+   "name": "Central MTR subway",
+   "kind": "subway",
+   "district": "central",
+   "level": -1,
+   "cover": "central_subway_mtr",
+   "points": [
+    [
+     22.2818,
+     114.1581
+    ],
+    [
+     22.2819,
+     114.159
+    ],
+    [
+     22.2819,
+     114.1599
+    ],
+    [
+     22.2818,
+     114.1608
+    ]
+   ]
+  },
+  {
+   "id": "p_sheung_wan_arcade",
+   "name": "Bonham Strand arcades",
+   "kind": "arcade",
+   "district": "sheung_wan",
+   "cover": "sheung_wan_arcade",
+   "points": [
+    [
+     22.2868,
+     114.1494
+    ],
+    [
+     22.2862,
+     114.151
+    ],
+    [
+     22.2857,
+     114.1523
+    ]
+   ]
+  },
+  {
+   "id": "p_wanchai_bridge",
+   "name": "Wan Chai Gloucester Road footbridges",
+   "kind": "footbridge",
+   "district": "wan_chai",
+   "level": 1,
+   "cover": "wanchai_gloucester_bridge",
+   "points": [
+    [
+     22.2807,
+     114.1715
+    ],
+    [
+     22.2809,
+     114.1728
+    ],
+    [
+     22.281,
+     114.174
+    ],
+    [
+     22.2814,
+     114.1752
+    ],
+    [
+     22.282,
+     114.1762
+    ]
+   ]
+  },
+  {
+   "id": "p_wanchai_awnings",
+   "name": "Wan Chai awning run",
+   "kind": "arcade",
+   "district": "wan_chai",
+   "cover": "wanchai_hennessy_cover",
+   "points": [
+    [
+     22.2783,
+     114.1711
+    ],
+    [
+     22.2789,
+     114.1733
+    ],
+    [
+     22.2795,
+     114.1756
+    ]
+   ]
+  },
+  {
+   "id": "p_wanchai_subway",
+   "name": "Wan Chai MTR subway",
+   "kind": "subway",
+   "district": "wan_chai",
+   "level": -1,
+   "cover": "wanchai_mtr_subway",
+   "points": [
+    [
+     22.2794,
+     114.173
+    ],
+    [
+     22.28,
+     114.1731
+    ],
+    [
+     22.2806,
+     114.1732
+    ]
+   ]
+  },
+  {
+   "id": "p_cwb_subway",
+   "name": "Causeway Bay MTR subway",
+   "kind": "subway",
+   "district": "causeway_bay",
+   "level": -1,
+   "cover": "cwb_mtr_subway",
+   "points": [
+    [
+     22.2789,
+     114.1822
+    ],
+    [
+     22.2796,
+     114.1828
+    ],
+    [
+     22.2801,
+     114.1831
+    ],
+    [
+     22.2802,
+     114.184
+    ]
+   ]
+  },
+  {
+   "id": "p_cwb_hysan_link",
+   "name": "Hysan ↔ Lee Garden link",
+   "kind": "mall",
+   "district": "causeway_bay",
+   "level": 1,
+   "cover": "cwb_hysan_link",
+   "points": [
+    [
+     22.2797,
+     114.1838
+    ],
+    [
+     22.2794,
+     114.1841
+    ],
+    [
+     22.2792,
+     114.18425
+    ]
+   ]
+  },
+  {
+   "id": "p_tst_subway",
+   "name": "TST MTR subway grid",
+   "kind": "subway",
+   "district": "tsim_sha_tsui",
+   "level": -1,
+   "cover": "tst_subway_grid",
+   "points": [
+    [
+     22.295,
+     114.1723
+    ],
+    [
+     22.297,
+     114.17255
+    ],
+    [
+     22.299,
+     114.1728
+    ],
+    [
+     22.301,
+     114.1731
+    ]
+   ]
+  },
+  {
+   "id": "p_harbour_city",
+   "name": "Harbour City interior",
+   "kind": "mall",
+   "district": "tsim_sha_tsui",
+   "cover": "harbour_city_mall",
+   "points": [
+    [
+     22.2943,
+     114.1688
+    ],
+    [
+     22.296,
+     114.1688
+    ],
+    [
+     22.2978,
+     114.16885
+    ],
+    [
+     22.2995,
+     114.1689
+    ]
+   ]
+  },
+  {
+   "id": "p_star_ferry_cover",
+   "name": "Star Ferry covered walk",
+   "kind": "footbridge",
+   "district": "tsim_sha_tsui",
+   "cover": "tst_star_ferry_cover",
+   "points": [
+    [
+     22.2935,
+     114.1688
+    ],
+    [
+     22.2939,
+     114.1698
+    ],
+    [
+     22.2942,
+     114.1708
+    ]
+   ]
+  },
+  {
+   "id": "p_kowloon_park_covered",
+   "name": "Kowloon Park covered walkway",
+   "kind": "footbridge",
+   "district": "tsim_sha_tsui",
+   "cover": "kowloon_park_covered",
+   "points": [
+    [
+     22.2982,
+     114.1714
+    ],
+    [
+     22.2987,
+     114.1713
+    ],
+    [
+     22.3,
+     114.171
+    ],
+    [
+     22.3015,
+     114.1708
+    ]
+   ]
+  },
+  {
+   "id": "p_mk_langham_link",
+   "name": "Langham Place ↔ MTR link",
+   "kind": "mall",
+   "district": "mong_kok",
+   "cover": "mk_langham_link",
+   "points": [
+    [
+     22.3179,
+     114.16805
+    ],
+    [
+     22.3183,
+     114.1692
+    ],
+    [
+     22.3187,
+     114.1702
+    ]
+   ]
+  },
+  {
+   "id": "p_mk_awnings",
+   "name": "Mong Kok awning run",
+   "kind": "arcade",
+   "district": "mong_kok",
+   "cover": "mk_awnings",
+   "points": [
+    [
+     22.316,
+     114.16825
+    ],
+    [
+     22.3182,
+     114.16855
+    ],
+    [
+     22.3203,
+     114.16885
+    ]
+   ]
+  },
+  {
+   "id": "jubilee_st",
+   "name": "Jubilee Street",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2868,
+     114.1542
+    ],
+    [
+     22.2848,
+     114.1533
+    ],
+    [
+     22.2839,
+     114.1529
+    ]
+   ]
+  },
+  {
+   "id": "murray_rd",
+   "name": "Murray Road",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2833,
+     114.1621
+    ],
+    [
+     22.282,
+     114.16185
+    ],
+    [
+     22.2806,
+     114.1616
+    ]
+   ]
+  },
+  {
+   "id": "pottinger_st",
+   "name": "Pottinger Street",
+   "kind": "street",
+   "district": "central",
+   "points": [
+    [
+     22.2845,
+     114.1552
+    ],
+    [
+     22.2833,
+     114.1549
+    ],
+    [
+     22.2823,
+     114.1546
+    ]
+   ]
+  },
+  {
+   "id": "luard_rd",
+   "name": "Luard Road",
+   "kind": "street",
+   "district": "wan_chai",
+   "points": [
+    [
+     22.2768,
+     114.1719
+    ],
+    [
+     22.2781,
+     114.1716
+    ],
+    [
+     22.2795,
+     114.1713
+    ]
+   ]
+  },
+  {
+   "id": "canal_rd",
+   "name": "Canal Road",
+   "kind": "street",
+   "district": "causeway_bay",
+   "points": [
+    [
+     22.278,
+     114.1805
+    ],
+    [
+     22.2793,
+     114.1808
+    ],
+    [
+     22.2808,
+     114.1811
+    ]
+   ]
+  },
+  {
+   "id": "nathan_rd_ymt",
+   "name": "Nathan Road (Yau Ma Tei)",
+   "kind": "street",
+   "district": "mong_kok",
+   "points": [
+    [
+     22.315,
+     114.1697
+    ],
+    [
+     22.3178,
+     114.17
+    ],
+    [
+     22.3205,
+     114.1703
+    ]
+   ]
+  },
+  {
+   "id": "shanghai_st",
+   "name": "Shanghai Street",
+   "kind": "street",
+   "district": "mong_kok",
+   "points": [
+    [
+     22.3156,
+     114.167
+    ],
+    [
+     22.3185,
+     114.1673
+    ],
+    [
+     22.321,
+     114.1676
+    ]
+   ]
+  },
+  {
+   "id": "mody_rd",
+   "name": "Mody Road",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.2965,
+     114.1727
+    ],
+    [
+     22.2968,
+     114.1748
+    ],
+    [
+     22.297,
+     114.1766
+    ]
+   ]
+  },
+  {
+   "id": "ashley_rd",
+   "name": "Ashley Road",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.2948,
+     114.1699
+    ],
+    [
+     22.296,
+     114.1701
+    ],
+    [
+     22.297,
+     114.1703
+    ]
+   ]
+  },
+  {
+   "id": "morrison_st",
+   "name": "Morrison Street",
+   "kind": "street",
+   "district": "sheung_wan",
+   "points": [
+    [
+     22.288,
+     114.1506
+    ],
+    [
+     22.2868,
+     114.1503
+    ],
+    [
+     22.2854,
+     114.15
+    ]
+   ]
+  },
+  {
+   "id": "tst_prom_link",
+   "name": "Promenade ramp (K11)",
+   "kind": "street",
+   "district": "tsim_sha_tsui",
+   "points": [
+    [
+     22.29335,
+     114.1752
+    ],
+    [
+     22.294,
+     114.17515
+    ],
+    [
+     22.2947,
+     114.17505
+    ]
+   ]
+  },
+  {
+   "id": "hc_entrance_s",
+   "name": "Harbour City — Canton Road entrance (south)",
+   "kind": "mall",
+   "district": "tsim_sha_tsui",
+   "cover": "harbour_city_mall",
+   "points": [
+    [
+     22.2947,
+     114.1688
+    ],
+    [
+     22.2948,
+     114.1694
+    ]
+   ]
+  },
+  {
+   "id": "hc_entrance_n",
+   "name": "Harbour City — Canton Road entrance (north)",
+   "kind": "mall",
+   "district": "tsim_sha_tsui",
+   "cover": "harbour_city_mall",
+   "points": [
+    [
+     22.299,
+     114.1689
+    ],
+    [
+     22.299,
+     114.16985
+    ]
+   ]
+  },
+  {
+   "id": "p_landmark_cluster",
+   "name": "Hongkong Land cluster link",
+   "kind": "mall",
+   "district": "central",
+   "level": 1,
+   "cover": "landmark_cluster",
+   "points": [
+    [
+     22.28115,
+     114.1579
+    ],
+    [
+     22.2815,
+     114.1587
+    ],
+    [
+     22.2815,
+     114.1596
+    ],
+    [
+     22.2818,
+     114.1603
+    ]
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "central_ferry_piers",
+   "name": "Central Ferry Piers",
+   "lat": 22.2874,
+   "lon": 114.1599,
+   "district": "central"
+  },
+  {
+   "id": "ifc_mall_poi",
+   "name": "IFC Mall",
+   "lat": 22.2852,
+   "lon": 114.1584,
+   "district": "central"
+  },
+  {
+   "id": "central_mtr",
+   "name": "Central MTR (Exit D)",
+   "lat": 22.2818,
+   "lon": 114.1583,
+   "district": "central"
+  },
+  {
+   "id": "landmark_poi",
+   "name": "The Landmark",
+   "lat": 22.2812,
+   "lon": 114.158,
+   "district": "central"
+  },
+  {
+   "id": "hsbc_poi",
+   "name": "HSBC Main Building",
+   "lat": 22.2802,
+   "lon": 114.1596,
+   "district": "central"
+  },
+  {
+   "id": "statue_square_poi",
+   "name": "Statue Square",
+   "lat": 22.28245,
+   "lon": 114.16015,
+   "district": "central"
+  },
+  {
+   "id": "central_market_poi",
+   "name": "Central Market",
+   "lat": 22.2843,
+   "lon": 114.1545,
+   "district": "central"
+  },
+  {
+   "id": "escalator_top",
+   "name": "Mid-Levels Escalator (Conduit Road)",
+   "lat": 22.2821,
+   "lon": 114.1508,
+   "district": "central"
+  },
+  {
+   "id": "western_market_poi",
+   "name": "Western Market",
+   "lat": 22.2877,
+   "lon": 114.1502,
+   "district": "sheung_wan"
+  },
+  {
+   "id": "admiralty_mtr",
+   "name": "Admiralty MTR",
+   "lat": 22.2792,
+   "lon": 114.1652,
+   "district": "admiralty"
+  },
+  {
+   "id": "pacific_place_poi",
+   "name": "Pacific Place",
+   "lat": 22.2774,
+   "lon": 114.16555,
+   "district": "admiralty"
+  },
+  {
+   "id": "tamar_park_poi",
+   "name": "Tamar Park",
+   "lat": 22.2821,
+   "lon": 114.166,
+   "district": "admiralty"
+  },
+  {
+   "id": "hk_park_poi",
+   "name": "Hong Kong Park",
+   "lat": 22.2776,
+   "lon": 114.1621,
+   "district": "admiralty"
+  },
+  {
+   "id": "wan_chai_mtr",
+   "name": "Wan Chai MTR",
+   "lat": 22.2794,
+   "lon": 114.173,
+   "district": "wan_chai"
+  },
+  {
+   "id": "hkcec_poi",
+   "name": "Convention Centre",
+   "lat": 22.2832,
+   "lon": 114.1733,
+   "district": "wan_chai"
+  },
+  {
+   "id": "southorn_poi",
+   "name": "Southorn Playground",
+   "lat": 22.2774,
+   "lon": 114.1724,
+   "district": "wan_chai"
+  },
+  {
+   "id": "times_square_poi",
+   "name": "Times Square",
+   "lat": 22.2788,
+   "lon": 114.1822,
+   "district": "causeway_bay"
+  },
+  {
+   "id": "sogo_poi",
+   "name": "SOGO / Causeway Bay MTR",
+   "lat": 22.2801,
+   "lon": 114.1831,
+   "district": "causeway_bay"
+  },
+  {
+   "id": "victoria_park_poi",
+   "name": "Victoria Park",
+   "lat": 22.2823,
+   "lon": 114.1886,
+   "district": "causeway_bay"
+  },
+  {
+   "id": "star_ferry_tst",
+   "name": "Star Ferry (TST)",
+   "lat": 22.2935,
+   "lon": 114.1688,
+   "district": "tsim_sha_tsui"
+  },
+  {
+   "id": "tst_mtr",
+   "name": "Tsim Sha Tsui MTR",
+   "lat": 22.297,
+   "lon": 114.17255,
+   "district": "tsim_sha_tsui"
+  },
+  {
+   "id": "harbour_city_poi",
+   "name": "Harbour City",
+   "lat": 22.296,
+   "lon": 114.1688,
+   "district": "tsim_sha_tsui"
+  },
+  {
+   "id": "kowloon_park_poi",
+   "name": "Kowloon Park",
+   "lat": 22.3,
+   "lon": 114.171,
+   "district": "tsim_sha_tsui"
+  },
+  {
+   "id": "k11_poi",
+   "name": "K11 Musea",
+   "lat": 22.2939,
+   "lon": 114.174,
+   "district": "tsim_sha_tsui"
+  },
+  {
+   "id": "mong_kok_mtr",
+   "name": "Mong Kok MTR",
+   "lat": 22.3187,
+   "lon": 114.1702,
+   "district": "mong_kok"
+  },
+  {
+   "id": "langham_place_poi",
+   "name": "Langham Place",
+   "lat": 22.3179,
+   "lon": 114.16805,
+   "district": "mong_kok"
+  }
+ ],
+ "heat_shelters": [
+  {
+   "id": "hs_sheung_wan",
+   "name": "Sheung Wan Community Centre",
+   "lat": 22.2868,
+   "lon": 114.1498,
+   "district": "sheung_wan"
+  },
+  {
+   "id": "hs_wan_chai",
+   "name": "Wan Chai Activities Centre",
+   "lat": 22.2776,
+   "lon": 114.1733,
+   "district": "wan_chai"
+  },
+  {
+   "id": "hs_cwb",
+   "name": "Causeway Bay Community Centre",
+   "lat": 22.2808,
+   "lon": 114.1862,
+   "district": "causeway_bay"
+  },
+  {
+   "id": "hs_tst",
+   "name": "Henry G. Leong Yaumatei Community Centre",
+   "lat": 22.3076,
+   "lon": 114.1702,
+   "district": "tsim_sha_tsui"
+  },
+  {
+   "id": "hs_mong_kok",
+   "name": "Mong Kok Community Hall",
+   "lat": 22.3195,
+   "lon": 114.1669,
+   "district": "mong_kok"
+  }
+ ]
+}
