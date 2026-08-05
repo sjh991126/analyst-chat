@@ -46,15 +46,20 @@
       </div>
     </div>
 
-    <div class="legend" id="legend">
-      <label><input type="checkbox" id="ly-shadow" checked> Shadows</label>
-      <label><input type="checkbox" id="ly-cover" checked> Covered network</label>
-      <label><input type="checkbox" id="ly-network" checked> Walkable streets</label>
-      <label><input type="checkbox" id="ly-canopy" checked> Tree canopy</label>
-      <label><input type="checkbox" id="ly-labels" checked> Labels</label>
+    <div class="legend" id="legend"></div>
+
+    <div class="hint-overlay" id="hint">
+      <span>Drag to explore · scroll to zoom · <b>tap any spot</b> to read its shade</span>
+    </div>
+
+    <div class="offmap hidden" id="offmap">
+      <b>Off the mapped area</b>
+      <p>Seven districts are mapped in detail. Jump back to one:</p>
+      <div class="offmap-btns" id="offmap-btns"></div>
     </div>
 
     <div class="timebar">
+      <button id="play" class="play" title="Play the whole day">▶</button>
       <input type="date" id="date" aria-label="Date">
       <input type="range" id="time" min="0" max="1439" step="5" aria-label="Time of day">
       <output id="clock">12:00</output>

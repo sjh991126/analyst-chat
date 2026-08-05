@@ -193,6 +193,15 @@ class Dataset:
                       p["elevation"], p["radius"])
                  for p in raw.get("peaks", [])]
 
+        # Water bodies are display-only: they orient the map (the harbour is
+        # how anyone tells Central from Tsim Sha Tsui at a glance) but cast
+        # nothing and block nothing, so they never enter the shade model.
+        self.water = [{
+            "id": w["id"], "name": w["name"],
+            "label_at": w.get("label_at"),
+            "poly": _expand_shape(w["shape"], paths_by_id),
+        } for w in raw.get("water", [])]
+
         self.model = ShadeModel(obstacles, covers, peaks)
         self.cover_by_id = {c.id: c for c in covers}
         self.nodes, self.edges, self.adjacency = self._build_graph(

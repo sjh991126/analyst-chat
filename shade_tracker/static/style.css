@@ -113,12 +113,71 @@ button.primary:hover { filter: brightness(1.08); }
 
 .legend {
   position: absolute; right: 12px; top: 12px;
-  display: flex; flex-direction: column; gap: 3px;
-  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  display: flex; flex-direction: column; gap: 2px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 9px 11px; font-size: 12px;
+  padding: 7px 8px; font-size: 12px;
 }
-.legend label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+.legend .lg {
+  display: flex; gap: 8px; align-items: center;
+  border: 0; background: transparent; padding: 3px 5px;
+  border-radius: 6px; color: var(--ink); font-size: 12px;
+  cursor: pointer; transition: opacity .18s ease, background .15s ease;
+  text-align: left;
+}
+.legend .lg:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
+.legend .lg.fixed { cursor: default; }
+.legend .lg.fixed:hover { background: transparent; }
+.legend .lg.off { opacity: .38; }
+.legend .lg.off span { text-decoration: line-through; }
+.legend .lg i {
+  width: 18px; height: 12px; border-radius: 3px; flex: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.sw-sun    { background: linear-gradient(135deg, #f5c451, #f0a94e); }
+.sw-shadow { background: #2f4470; }
+.sw-canopy { background: #4f9d5d; }
+.sw-cover  { background: #45c6a3; }
+.sw-street { background: repeating-linear-gradient(90deg, #9dabbe 0 5px, transparent 5px 8px); }
+.sw-label  { background: transparent; position: relative; }
+.sw-label::after { content: "Aa"; position: absolute; inset: 0; font-size: 9px;
+  line-height: 12px; text-align: center; color: var(--ink-dim); }
+
+.hint-overlay {
+  position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 18px; font-size: 13px; color: var(--ink-dim);
+  animation: hint-bob 2.4s ease-in-out infinite;
+  transition: opacity .5s ease; pointer-events: none; white-space: nowrap;
+}
+.hint-overlay b { color: var(--sun); }
+.hint-overlay.hidden { opacity: 0; }
+@keyframes hint-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.offmap {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px; text-align: center; max-width: 340px;
+  transition: opacity .3s ease;
+}
+.offmap.hidden { opacity: 0; pointer-events: none; }
+.offmap b { font-size: 15px; }
+.offmap p { margin: 6px 0 10px; font-size: 12.5px; color: var(--ink-dim); }
+.offmap-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.offmap-btns button { font-size: 12px; padding: 5px 10px; border-radius: 999px; }
+.offmap-btns button:hover { border-color: var(--sun); }
+
+.play {
+  width: 38px; height: 34px; flex: none; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .12s ease;
+}
+.play:hover { border-color: var(--sun); transform: scale(1.08); }
 
 .timebar {
   position: absolute; left: 12px; right: 12px; bottom: 12px;
@@ -146,7 +205,17 @@ button.primary:hover { filter: brightness(1.08); }
 .tab.active { color: var(--ink); border-bottom-color: var(--sun); font-weight: 600; }
 
 .tabpane { display: none; padding: 14px 16px 24px; overflow-y: auto; }
-.tabpane.active { display: block; }
+.tabpane.active { display: block; animation: pane-in .22s ease; }
+@keyframes pane-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.pop-in { animation: pop-in .3s cubic-bezier(.2,.9,.3,1.2) backwards; }
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
 .hint { color: var(--ink-dim); font-size: 13px; margin: 0 0 12px; }
 
 .field { margin-bottom: 10px; }

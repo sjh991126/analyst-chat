@@ -287,10 +287,24 @@ def api_shadows(qs):
 
 
 def api_geometry(qs):
-    box = _bbox_from_qs(qs)
-    obstacles = DATASET.model.obstacles_in_bbox(box)
-    covers = DATASET.model.covers_in_bbox(box)
+    # ?all=1 returns the whole city in one payload (~150 polygons, well under
+    # 1 MB). The client uses this so panning anywhere on the map always has
+    # content — per-district fetching left blank voids beyond the district
+    # edge, which read as "the app is broken" rather than "keep dragging".
+    if qs.get("all", ["0"])[0] in ("1", "true"):
+        obstacles = DATASET.model.obstacles
+        covers = DATASET.model.covers
+    else:
+        box = _bbox_from_qs(qs)
+        obstacles = DATASET.model.obstacles_in_bbox(box)
+        covers = DATASET.model.covers_in_bbox(box)
     return {
+        "water": [{
+            "id": w["id"], "name": w["name"],
+            "label_at": w.get("label_at"),
+            "poly": _poly_latlon(w["poly"]),
+            "poly_m": [[round(x, 1), round(y, 1)] for x, y in w["poly"]],
+        } for w in DATASET.water],
         "obstacles": [{
             "id": o.id, "name": o.name, "kind": o.kind, "height": o.height,
             "base": o.base, "opacity": o.opacity, "district": o.district,
