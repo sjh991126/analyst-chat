@@ -15,6 +15,31 @@ python server.py            # http://127.0.0.1:8778
 python test_shade.py        # 50 tests, ~0.6s
 ```
 
+## Run it on your desktop
+
+Three tiers, from zero-setup to fully packaged:
+
+1. **Double-click** (Windows): `ShadeTracker.bat` — starts the app and opens
+   your browser. Needs Python 3 installed, nothing else.
+2. **One command** (any OS): `python desktop.py` — same thing from a
+   terminal. Binds 127.0.0.1, picks a free port if 8778 is busy, opens the
+   browser itself. Stop with Ctrl+C.
+3. **Standalone executable** (no Python needed on the target machine):
+
+   ```bash
+   pip install pyinstaller
+   python tools/build_exe.py
+   ```
+
+   Produces `dist/ShadeTrackerHK` (`.exe` on Windows) — one ~8 MB file with
+   the dataset and UI bundled in; copy it anywhere and run it. Build on the
+   platform you're shipping to: PyInstaller does not cross-compile, so a
+   Windows `.exe` must be built on Windows.
+
+On your own machine the live HKO weather feed works out of the box — the
+"monthly normal" fallback only appears where the network blocks
+`data.weather.gov.hk`.
+
 ---
 
 ## Why Hong Kong needs its own shade app

@@ -3,3 +3,7 @@ chat_data.json
 chat_data.json.tmp
 *.pyc
 __pycache__/
+
+# Shade Tracker packaged-build artifacts (tools/build_exe.py)
+shade_tracker/build/
+shade_tracker/dist/
