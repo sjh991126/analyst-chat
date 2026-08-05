@@ -136,6 +136,22 @@ modelled and terrain shade is reported as its own state.
   the shaded share of daylight.
 - **Which side of the street** — samples both kerbs and reports the shadier
   one rather than applying a rule of thumb, because the rule inverts here.
+- **Live follow mode** — the 📍 button tracks your real position (browser
+  geolocation: phones over HTTPS, or localhost) and warns you *before* you
+  walk into a long sunny stretch: "sun ahead in 30 m, exposed for 120 m",
+  with the nearest covered walkway and its relative direction. Heading is
+  taken from the GPS when available and derived from your movement when the
+  phone reports none (common at walking pace). Transient GPS noise is
+  tolerated; only a permission denial stops the watch.
+- **Walk simulator** — every route card carries "Simulate this walk": a
+  virtual pedestrian walks the route at 16× while the clock advances in
+  real walking time, driving the exact same alert pipeline. It is both a
+  demo and the regression test for the live mode.
+- **Google/Apple Maps hand-off** — free deep links (no API key, no billing
+  account) open the same origin→destination as walking directions in
+  Google or Apple Maps. Their tile/JS APIs are deliberately not used: they
+  require keyed billing accounts and would replace the one thing this app
+  does that they do not — the shade layer.
 
 The client fetches district geometry and the day's sun path once, then
 projects shadows itself on every frame, so scrubbing time never touches the
@@ -160,6 +176,7 @@ All endpoints return JSON. Times are Hong Kong local (`UTC+8`, no DST);
 | `GET /api/network?shade=1&t` | walkable graph, optionally with per-edge sun |
 | `GET /api/timeline?lat&lon&date&step` | sun/shade series and merged intervals |
 | `GET /api/streetside?a_lat&a_lon&b_lat&b_lon&t` | which kerb to walk on |
+| `GET /api/lookahead?lat&lon&heading&t` | live shade radar: state here, 200 m ahead, alert events, nearest covered walkway |
 | `GET /api/route?from&to&t[&pref]` | route comparison (`from`/`to` are place ids, or `from_lat`/`from_lon`) |
 | `GET /api/isochrone?from&t&max_seconds&pref` | how far you can get staying shaded |
 | `GET /api/heat?lat&lon&t[&temp&rh&wind]` | modelled HKHI, sun vs shade |

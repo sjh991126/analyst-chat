@@ -30,6 +30,8 @@
       <div class="hud-row">
         <select id="district" aria-label="District"></select>
         <button id="btn-now" class="ghost" title="Jump to the current time">Now</button>
+        <button id="btn-follow" class="ghost follow" title="Follow my location with live shade alerts"
+                aria-pressed="false" aria-label="Follow my location">📍 Follow</button>
       </div>
       <div class="sundial" id="sundial" title="Sun azimuth and altitude">
         <svg viewBox="-60 -60 120 120" aria-hidden="true">
@@ -47,6 +49,19 @@
     </div>
 
     <div class="legend" id="legend"></div>
+
+    <div class="zoombtns">
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out">−</button>
+    </div>
+
+    <div class="alert-banner hidden" id="alert-banner" role="status" aria-live="polite"></div>
+
+    <div class="sim-hud hidden" id="sim-hud">
+      <div class="sim-bar"><i id="sim-progress"></i></div>
+      <span id="sim-label">0 m</span>
+      <button id="sim-stop" aria-label="Stop the walk simulation">⏹</button>
+    </div>
 
     <div class="hint-overlay" id="hint">
       <span>Drag to explore · scroll to zoom · <b>tap any spot</b> to read its shade</span>

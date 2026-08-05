@@ -141,7 +141,7 @@ def api_meta():
         "endpoints": [
             "/api/meta", "/api/sun", "/api/sunpath", "/api/shade",
             "/api/shadows", "/api/geometry", "/api/network", "/api/timeline",
-            "/api/streetside", "/api/route", "/api/isochrone",
+            "/api/streetside", "/api/route", "/api/isochrone", "/api/lookahead",
             "/api/weather", "/api/search", "/api/heat", "/api/import",
         ],
     }
@@ -202,11 +202,14 @@ def api_sunpath(qs):
     step = max(1, min(60, step))
 
     samples = []
-    t = datetime(day.year, day.month, day.day)
-    end = t + timedelta(days=1)
+    start = datetime(day.year, day.month, day.day)
+    t = start
+    end = start + timedelta(days=1)
     while t <= end:
         pos = solar.solar_position(t, lat, lon)
-        samples.append([t.hour * 60 + t.minute,
+        # Minutes since the day started, so the final sample reads 1440
+        # rather than wrapping to 0 and breaking monotonic interpolation.
+        samples.append([int((t - start).total_seconds() // 60),
                         round(pos["altitude"], 3), round(pos["azimuth"], 3)])
         t += timedelta(minutes=step)
     times = solar.sun_times(day, lat, lon)
@@ -413,6 +416,116 @@ def api_isochrone(qs):
                              max(60, min(2400, max_s)))
 
 
+def api_lookahead(qs):
+    """Live shade radar for a moving user.
+
+    Given a position and (optionally) a heading, reports the shade state
+    here, samples the next 200 m along the heading, and turns transitions
+    into alert-ready events — "sun for 120 m starting in 30 m" — plus the
+    nearest covered walkway and which way it is. This is the endpoint the
+    follow-me mode polls as the user walks; it must stay cheap, so it uses
+    the scalar shade test rather than the full spot report.
+    """
+    lat, lon = parse_point(qs)
+    when = parse_time(qs.get("t", [None])[0])
+    heading = qs.get("heading", [None])[0]
+    heading = float(heading) if heading not in (None, "") else None
+
+    xy = geo.to_xy(lat, lon)
+    sun = solar.solar_position(when, lat, lon)
+
+    def state_at(pt):
+        cover = DATASET.model.cover_at(pt, when)
+        if cover is not None:
+            return "cover", 1.0, cover
+        if sun["altitude"] <= 0:
+            return "night", 1.0, None
+        frac = DATASET.model.shade_fraction_at(pt, when, sun)
+        if frac >= 0.999:
+            return "shade", frac, None
+        if frac > 0.0:
+            return "canopy", frac, None
+        return "sun", 0.0, None
+
+    here_state, here_frac, here_cover = state_at(xy)
+
+    STEP, REACH = 25.0, 200.0
+    ahead, events = [], []
+    if heading is not None and sun["altitude"] > 0:
+        hx = math.sin(math.radians(heading))
+        hy = math.cos(math.radians(heading))
+        samples = []
+        d = STEP
+        while d <= REACH:
+            pt = (xy[0] + hx * d, xy[1] + hy * d)
+            st, frac, _ = state_at(pt)
+            samples.append({"d": round(d), "state": st,
+                            "shade_fraction": round(frac, 2)})
+            d += STEP
+        ahead = samples
+
+        # First transition into sun (the alert people want) and into shade
+        # (the relief worth telling them about).
+        exposed = here_state in ("sun", "canopy") and here_frac < 0.5
+        run_start = None
+        for s in samples:
+            s_exposed = s["state"] in ("sun", "canopy") and s["shade_fraction"] < 0.5
+            if s_exposed and not exposed and run_start is None:
+                run_start = s["d"]
+            if run_start is not None and not s_exposed:
+                events.append({"type": "sun_ahead", "at_m": run_start,
+                               "length_m": s["d"] - run_start})
+                run_start = None
+                break
+        if run_start is not None:
+            events.append({"type": "sun_ahead", "at_m": run_start,
+                           "length_m": round(REACH - run_start) or int(STEP),
+                           "open_ended": True})
+        if exposed:
+            for s in samples:
+                if s["state"] in ("shade", "cover") or s["shade_fraction"] >= 0.5:
+                    events.append({"type": "shade_ahead", "at_m": s["d"],
+                                   "state": s["state"]})
+                    break
+
+    # Nearest covered stretch of the walking network, as a walkable target.
+    best = None
+    for e in DATASET.edges:
+        if not e["covered"]:
+            continue
+        a = DATASET.nodes[e["a"]]["xy"]
+        b = DATASET.nodes[e["b"]]["xy"]
+        dist, q = geo.point_to_segment(xy, a, b)
+        if best is None or dist < best[0]:
+            best = (dist, q, e)
+    nearest_cover = None
+    if best is not None:
+        dist, q, e = best
+        cover = DATASET.cover_by_id.get(e["cover_id"])
+        bearing_to = geo.bearing_xy(xy, q)
+        nearest_cover = {
+            "name": e["name"],
+            "kind": e["kind"],
+            "aircon": e["aircon"],
+            "distance_m": round(dist),
+            "bearing": round(bearing_to, 1),
+            "open_now": cover.open_at(when) if cover else True,
+            "at": list(geo.to_latlon(*q)),
+        }
+
+    return {
+        "at": when.strftime("%Y-%m-%dT%H:%M"),
+        "here": {"state": here_state, "shade_fraction": round(here_frac, 2),
+                 "cover": here_cover.name if here_cover else None},
+        "sun": {"altitude": round(sun["altitude"], 1),
+                "azimuth": round(sun["azimuth"], 1)},
+        "heading": heading,
+        "ahead": ahead,
+        "events": events,
+        "nearest_cover": nearest_cover,
+    }
+
+
 def api_weather(qs):
     when = parse_time(qs.get("t", [None])[0])
     return WEATHER.summary(when)
@@ -535,6 +648,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, api_route(qs))
             if route_path == "/api/isochrone":
                 return self._json(200, api_isochrone(qs))
+            if route_path == "/api/lookahead":
+                return self._json(200, api_lookahead(qs))
             if route_path == "/api/weather":
                 return self._json(200, api_weather(qs))
             if route_path == "/api/heat":
