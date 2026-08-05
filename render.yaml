@@ -10,3 +10,19 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.5"
+
+  # Shade Tracker HK — 별개의 웹 서비스. 의존성 없음(표준 라이브러리만).
+  # rootDir 로 shade_tracker/ 안에서 실행되므로 위 채팅 서버와 서로 영향이 없다.
+  - type: web
+    name: shade-tracker-hk
+    runtime: python
+    plan: free
+    rootDir: shade_tracker
+    buildCommand: ""
+    startCommand: python server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.5"
+      # 홍콩천문대(HKO) 실시간 자료 사용. 0 으로 두면 월평년값으로만 동작한다.
+      - key: SHADE_LIVE_WEATHER
+        value: "1"

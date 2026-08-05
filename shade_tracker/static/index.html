@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shade Tracker HK — 香港樹蔭地圖</title>
+<meta name="description" content="Find the shade in Hong Kong: live building shadows, the covered walkway network, and walking routes that keep you out of the sun.">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='7' fill='%23f5c451'/%3E%3Cpath d='M4 26h24' stroke='%232f3d55' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Shade Tracker <span>HK</span></h1>
+      <p class="tagline">Where the shade is, and how to walk in it</p>
+    </div>
+  </div>
+  <div class="conditions" id="conditions" aria-live="polite"></div>
+</header>
+
+<main>
+  <section class="mapwrap">
+    <canvas id="map" aria-label="Shade map of Hong Kong"></canvas>
+
+    <div class="maphud">
+      <div class="hud-row">
+        <select id="district" aria-label="District"></select>
+        <button id="btn-now" class="ghost" title="Jump to the current time">Now</button>
+        <button id="btn-follow" class="ghost follow" title="Follow my location with live shade alerts"
+                aria-pressed="false" aria-label="Follow my location">📍 Follow</button>
+      </div>
+      <div class="sundial" id="sundial" title="Sun azimuth and altitude">
+        <svg viewBox="-60 -60 120 120" aria-hidden="true">
+          <circle class="dial" cx="0" cy="0" r="50"></circle>
+          <circle class="dial-inner" cx="0" cy="0" r="25"></circle>
+          <text class="card" x="0" y="-40">N</text>
+          <text class="card" x="42" y="4">E</text>
+          <text class="card" x="0" y="48">S</text>
+          <text class="card" x="-42" y="4">W</text>
+          <line id="dial-ray" class="ray" x1="0" y1="0" x2="0" y2="-45"></line>
+          <circle id="dial-sun" class="sun" cx="0" cy="-45" r="6"></circle>
+        </svg>
+        <div class="sundial-read" id="sundial-read"></div>
+      </div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+
+    <div class="zoombtns">
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out">−</button>
+    </div>
+
+    <div class="alert-banner hidden" id="alert-banner" role="status" aria-live="polite"></div>
+
+    <div class="sim-hud hidden" id="sim-hud">
+      <div class="sim-bar"><i id="sim-progress"></i></div>
+      <span id="sim-label">0 m</span>
+      <button id="sim-stop" aria-label="Stop the walk simulation">⏹</button>
+    </div>
+
+    <div class="hint-overlay" id="hint">
+      <span>Drag to explore · scroll to zoom · <b>tap any spot</b> to read its shade</span>
+    </div>
+
+    <div class="offmap hidden" id="offmap">
+      <b>Off the mapped area</b>
+      <p>Seven districts are mapped in detail. Jump back to one:</p>
+      <div class="offmap-btns" id="offmap-btns"></div>
+    </div>
+
+    <div class="timebar">
+      <button id="play" class="play" title="Play the whole day">▶</button>
+      <input type="date" id="date" aria-label="Date">
+      <input type="range" id="time" min="0" max="1439" step="5" aria-label="Time of day">
+      <output id="clock">12:00</output>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="spot" role="tab">Spot</button>
+      <button class="tab" data-tab="route" role="tab">Route</button>
+      <button class="tab" data-tab="day" role="tab">Day</button>
+      <button class="tab" data-tab="about" role="tab">Why HK</button>
+    </nav>
+
+    <div class="tabpane active" id="pane-spot">
+      <p class="hint">Tap anywhere on the map to read the shade at that spot.</p>
+      <div id="spot"></div>
+    </div>
+
+    <div class="tabpane" id="pane-route">
+      <div class="field">
+        <label for="from">From</label>
+        <select id="from"></select>
+      </div>
+      <div class="field">
+        <label for="to">To</label>
+        <select id="to"></select>
+      </div>
+      <button id="btn-route" class="primary">Compare routes</button>
+      <div id="routes"></div>
+    </div>
+
+    <div class="tabpane" id="pane-day">
+      <p class="hint">Pick a spot on the map to see when it is in sun today.</p>
+      <div id="day"></div>
+    </div>
+
+    <div class="tabpane" id="pane-about">
+      <div id="about"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
